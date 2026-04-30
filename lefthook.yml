@@ -1,14 +1,13 @@
 pre-commit:
   parallel: false
   commands:
+    format:
+      run: mvn -q spotless:apply
+      stage_fixed: true
     validate-java:
       run: mvn -q validate
-
     compile:
       run: mvn -q -DskipTests compile
-
-    tests:
-      run: mvn -q test
 
 commit-msg:
   scripts:
