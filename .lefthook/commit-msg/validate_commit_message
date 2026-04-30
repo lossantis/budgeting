@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+commit_msg_file="$1"
+commit_msg="$(head -n 1 "$commit_msg_file")"
+
+# Pattern:
+# type(optional-scope): description
+#
+# Allowed types:
+# feat, fix, docs, style, refactor, test, chore, build, ci, perf, revert
+
+pattern='^(feat|fix|docs|style|refactor|test|chore|build|ci|perf|revert)(\([a-z0-9._-]+\))?: .{3,}$'
+
+if [[ ! "$commit_msg" =~ $pattern ]]; then
+  echo "❌ Invalid commit message."
+  echo ""
+  echo "Use the format:"
+  echo "  type(optional-scope): description"
+  echo ""
+  echo "Examples:"
+  echo "  feat: add payment service"
+  echo "  fix(api): correct validation logic"
+  echo "  chore: update Maven configuration"
+  echo ""
+  echo "Allowed types:"
+  echo "  feat, fix, docs, style, refactor, test, chore, build, ci, perf, revert"
+  exit 1
+fi

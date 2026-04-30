@@ -1,0 +1,22 @@
+pre-commit:
+  parallel: false
+  commands:
+    validate-java:
+      run: mvn -q validate
+
+    compile:
+      run: mvn -q -DskipTests compile
+
+    tests:
+      run: mvn -q test
+
+commit-msg:
+  scripts:
+    validate_commit_message:
+      runner: bash
+
+pre-push:
+  parallel: false
+  commands:
+    verify:
+      run: mvn clean verify
