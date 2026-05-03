@@ -4,8 +4,8 @@ pre-commit:
     format:
       run: mvn -q spotless:apply
       stage_fixed: true
-    validate-java:
-      run: mvn -q validate
+    validate-format:
+      run: mvn -q spotless:check
     compile:
       run: mvn -q -DskipTests compile
 

@@ -13,3 +13,10 @@ source ~/.zshrc
 ```
 
 - Restart the IntelliJ
+
+## Setup
+
+After cloning the project, run:
+
+```bash
+./scripts/setup.sh

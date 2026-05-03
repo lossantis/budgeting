@@ -78,8 +78,10 @@
 							<include>src/main/java/**/*.java</include>
 							<include>src/test/java/**/*.java</include>
 						</includes>
+						<removeUnusedImports/>
 						<importOrder/>
 						<eclipse/>
+						<formatAnnotations/>
 						<trimTrailingWhitespace/>
 						<endWithNewline/>
 					</java>
