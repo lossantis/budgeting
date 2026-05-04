@@ -1,0 +1,20 @@
+package io.github.lossantis.budgeting.application;
+
+import io.github.lossantis.budgeting.application.input.PersistTransactionInput;
+import io.github.lossantis.budgeting.application.output.TransactionOutput;
+import io.github.lossantis.budgeting.domain.Transaction;
+import io.github.lossantis.budgeting.domain.TransactionRepository;
+
+public class PersistTransactionUseCase {
+	private final TransactionRepository transactionRepository;
+
+	public PersistTransactionUseCase(TransactionRepository transactionRepository) {
+		this.transactionRepository = transactionRepository;
+	}
+
+	public TransactionOutput execute(PersistTransactionInput input) {
+		var transaction = transactionRepository
+				.save(new Transaction(input.description(), input.amount(), input.category()));
+		return TransactionOutput.from(transaction);
+	}
+}
