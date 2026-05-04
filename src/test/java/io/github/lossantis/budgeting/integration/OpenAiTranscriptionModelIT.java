@@ -1,17 +1,19 @@
-package io.github.lossantis.budgeting;
+package io.github.lossantis.budgeting.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
-@EnabledIfEnvironmentVariable(named = "OPENAI_API_KEY", matches = ".+")
+@ActiveProfiles("test")
+@EnabledIfSystemProperty(named = "OPENAI_API_KEY", matches = ".+")
 public class OpenAiTranscriptionModelIT {
 	@Autowired // see properties in application.properties
 	OpenAiAudioTranscriptionModel openAiAudioTranscriptionModel;

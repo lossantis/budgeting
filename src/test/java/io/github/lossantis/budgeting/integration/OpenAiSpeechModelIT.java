@@ -1,18 +1,20 @@
-package io.github.lossantis.budgeting;
+package io.github.lossantis.budgeting.integration;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.ai.openai.OpenAiAudioSpeechModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest()
-@EnabledIfEnvironmentVariable(named = "OPENAI_API_KEY", matches = ".+")
-public class OpenAiSpeechModelIntegrationIT {
+@ActiveProfiles("test")
+@EnabledIfSystemProperty(named = "OPENAI_API_KEY", matches = ".+")
+public class OpenAiSpeechModelIT {
 	@Autowired
 	OpenAiAudioSpeechModel openAiSpeechModel;
 

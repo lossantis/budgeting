@@ -1,11 +1,13 @@
 package io.github.lossantis.budgeting;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest()
-@EnabledIfEnvironmentVariable(named = "OPENAI_API_KEY", matches = ".+")
+@ActiveProfiles("test")
+@EnabledIfSystemProperty(named = "OPENAI_API_KEY", matches = ".+")
 class BudgetingApplicationTests {
 
 	@Test
