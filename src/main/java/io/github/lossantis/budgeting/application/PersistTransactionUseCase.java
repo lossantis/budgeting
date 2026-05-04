@@ -4,7 +4,9 @@ import io.github.lossantis.budgeting.application.input.PersistTransactionInput;
 import io.github.lossantis.budgeting.application.output.TransactionOutput;
 import io.github.lossantis.budgeting.domain.Transaction;
 import io.github.lossantis.budgeting.domain.TransactionRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class PersistTransactionUseCase {
 	private final TransactionRepository transactionRepository;
 
