@@ -1,4 +1,4 @@
-package io.github.lossantis.budgeting.controller;
+package io.github.lossantis.budgeting.application.input;
 
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.web.bind.annotation.GetMapping;
